@@ -26,6 +26,9 @@ import {
   FrameProgress,
   WidgetFrame,
   useStill,
+  onOff,
+  useToy,
+  type ToyProps,
 } from "@splatlabsgames/ui";
 
 import {
@@ -51,7 +54,6 @@ import {
   runKit,
 } from "../engine";
 import type { Point } from "../gates/layout";
-import { onOff, useToy, type ToyProps } from "../toy/use-toy";
 import { KitDrawers } from "./drawers";
 import {
   KitBuiltInDrawn,

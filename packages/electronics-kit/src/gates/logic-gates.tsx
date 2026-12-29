@@ -11,7 +11,14 @@ import {
   truthTable,
 } from "../engine";
 
-import { FrameButton, FrameProgress, WidgetFrame } from "@splatlabsgames/ui";
+import {
+  FrameButton,
+  FrameProgress,
+  WidgetFrame,
+  onOff,
+  useToy,
+  type ToyProps,
+} from "@splatlabsgames/ui";
 import {
   GATE_HALF,
   INPUT_RADIUS,
@@ -19,7 +26,6 @@ import {
   gateShape,
   layoutCircuit,
 } from "./layout";
-import { onOff, useToy, type ToyProps } from "../toy/use-toy";
 
 const LETTERS = ["A", "B", "C", "D"];
 /** The little lines round a lamp that is on. */

@@ -10,8 +10,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { MAX_BITS, bitWorths, bitsSum, bitsValue, letterOf } from "../engine";
 
-import { FrameButton, FrameProgress, WidgetFrame } from "@splatlabsgames/ui";
-import { useToy, type ToyProps } from "../toy/use-toy";
+import {
+  FrameButton,
+  FrameProgress,
+  WidgetFrame,
+  useToy,
+  type ToyProps,
+} from "@splatlabsgames/ui";
 
 type BitsState = {
   switches: boolean[];

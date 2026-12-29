@@ -32,8 +32,9 @@ import {
   FrameProgress,
   WidgetFrame,
   motionIsReduced,
+  useToy,
+  type ToyProps,
 } from "@splatlabsgames/ui";
-import { useToy, type ToyProps } from "../toy/use-toy";
 
 /** A whole run takes about this long to watch, however many steps it is. */
 const RUN_TIME = 12000;

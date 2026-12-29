@@ -22,10 +22,16 @@ import {
   testPasses,
 } from "../engine";
 
-import { FrameButton, FrameProgress, WidgetFrame } from "@splatlabsgames/ui";
+import {
+  FrameButton,
+  FrameProgress,
+  WidgetFrame,
+  onOff,
+  useToy,
+  type ToyProps,
+} from "@splatlabsgames/ui";
 import { HOLDER_HALF, clipPlaces, layoutBoard } from "./layout";
 import { BARE_PART_BOX, CircuitPartShape, PaperClips } from "./parts";
-import { onOff, useToy, type ToyProps } from "../toy/use-toy";
 
 const LETTERS = ["A", "B", "C", "D"];
 /**

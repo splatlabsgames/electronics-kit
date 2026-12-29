@@ -100,7 +100,7 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "@splatlabsgames/ui": "^0.1.0"
+    "@splatlabsgames/ui": "^0.1.2"
   },
   "devDependencies": {
     "@types/jsdom": "^28.0.0",

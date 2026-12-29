@@ -19,8 +19,13 @@ import {
   rgbHex,
 } from "../engine";
 
-import { FrameButton, FrameProgress, WidgetFrame } from "@splatlabsgames/ui";
-import { useToy, type ToyProps } from "../toy/use-toy";
+import {
+  FrameButton,
+  FrameProgress,
+  WidgetFrame,
+  useToy,
+  type ToyProps,
+} from "@splatlabsgames/ui";
 
 const CHANNEL_NAMES = ["Red", "Green", "Blue"] as const;
 const OFF: Rgb = [0, 0, 0];
