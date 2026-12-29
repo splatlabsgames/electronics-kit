@@ -1,6 +1,6 @@
 {
   "name": "@splatlabsgames/electronics-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An electronics kit for the browser: wires, LEDs, chips and a real circuit solver, for React. With bit switches, logic gates, a pixel and a tiny CPU.",
   "keywords": [
     "electronics",

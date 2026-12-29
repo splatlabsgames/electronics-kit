@@ -5,6 +5,8 @@ the version starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+## 0.1.2 (2026-12-29)
+
 - `useToy` moved to `@splatlabsgames/ui`, which the kit now needs at a version
   that has it. `ToyFrame` is still exported from here.
 
