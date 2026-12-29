@@ -1,0 +1,1324 @@
+/*
+ * The styles of @splatlabsgames/electronics-kit's kit: drawers beside a board, on
+ * the dark board of the other toys (toys.css). It needs
+ * @splatlabsgames/ui/styles.css too. The breadboard is pale, as a real one is,
+ * and a wire has a colored coat.
+ */
+@import "./toys.css";
+
+/*
+ * A page with a toy and the kit may load toys.css again after this, so what
+ * changes a toy's rule here weighs more than that rule: hence both classes.
+ */
+.splat-toy.splat-kit {
+  /* The kit's own colors: no shared one is a wire's coat or an LED. */
+  --splat-kit-yellow: #ffd23f;
+  --splat-kit-blue: #4aa3ff;
+  --splat-kit-red: #ff6b5e;
+  --splat-kit-green: #4fd17a;
+  --splat-kit-white: #f3f6ff;
+  --splat-kit-metal: #c9cfdf;
+  --splat-kit-breadboard: #efe9d6;
+  --splat-kit-breadboard-edge: #c9bf9f;
+  --splat-kit-resistor: #e3c48f;
+  --splat-kit-band: #7a4a21;
+  --splat-kit-led-red: #ff4b43;
+  --splat-kit-led-green: #3fdc6b;
+  --splat-kit-capacitor: #3a63b8;
+  --splat-kit-diode: #20242e;
+  --splat-kit-transistor: #20242e;
+  /* The fun parts: a sign's lights, and two of a lava lamp's colors. */
+  --splat-kit-sign: #ffb52e;
+  --splat-kit-lamp-purple: #b06cff;
+  --splat-kit-lamp-orange: #ff9a3d;
+  /* The Log drawer, and the way back from a part's settings. */
+  --splat-kit-log-quiet: #6f89b3;
+  --splat-kit-count: #2f5fa8;
+  --splat-kit-count-paper: #e8f3fd;
+  --splat-kit-back-ink: #112b66;
+  --splat-kit-back-edge: #b9d8f5;
+  --splat-kit-back-hover: #eef6fe;
+  --splat-kit-back-focus: #2f7cf6;
+  /* The colors of a real resistor's bands, for 0 to 9. */
+  --splat-kit-band-black: #1b1b1b;
+  --splat-kit-band-brown: #7a4a21;
+  --splat-kit-band-red: #d8322b;
+  --splat-kit-band-orange: #f08a1c;
+  --splat-kit-band-yellow: #f2cf1d;
+  --splat-kit-band-green: #2f9e4f;
+  --splat-kit-band-blue: #2f6fd6;
+  --splat-kit-band-violet: #8a4fc7;
+  --splat-kit-band-gray: #8b8f99;
+  --splat-kit-band-white: #f3f6ff;
+
+  grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+  grid-template-areas: "drawers bench";
+  column-gap: 14px;
+}
+
+.splat-toy.splat-kit[data-narrow] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "bench"
+    "drawers";
+}
+
+/*
+ * A still picture (KitPicture): the board alone, on the same dark ground.
+ * Nothing in it is pressed.
+ */
+.splat-toy.splat-kit.splat-kit-picture {
+  display: block;
+  padding: 8px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* It fills the box it is in, whatever shape that is. */
+.splat-toy.splat-kit.splat-kit-picture.splat-kit-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.splat-toy.splat-kit.splat-kit-picture.splat-kit-fill .splat-kit-board {
+  height: 100%;
+}
+
+/* ---- the drawers ---- */
+
+.splat-kit-drawers {
+  grid-area: drawers;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  align-self: start;
+}
+
+/*
+ * The Log drawer. With its drawer's class too, so it wins over the drawer's own
+ * body wherever each is loaded.
+ */
+.splat-drawer-body.splat-kit-log:not([hidden]) {
+  position: relative;
+  display: flex;
+  height: 120px;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.splat-kit-log-lines {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.splat-kit-log-lines:focus-visible {
+  outline: 3px solid var(--splat-drawer-focus);
+  outline-offset: 1px;
+}
+
+.splat-kit-log-lines p {
+  overflow-wrap: anywhere;
+}
+
+.splat-kit-log-empty {
+  color: var(--splat-kit-log-quiet);
+}
+
+/* How many times in a row a line was said. */
+.splat-kit-log-count {
+  margin-left: 6px;
+  padding: 0 6px;
+  color: var(--splat-kit-count);
+  background: var(--splat-kit-count-paper);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* The way back from a part's settings to the drawers. */
+.splat-kit-settings-bar {
+  display: flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.splat-kit-settings-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 8px 16px;
+  color: var(--splat-kit-back-ink);
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-kit-back-edge);
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: var(--splat-font, inherit);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.splat-kit-settings-back svg {
+  color: var(--splat-kit-count);
+}
+
+.splat-kit-settings-back:hover {
+  background: var(--splat-kit-back-hover);
+}
+
+.splat-kit-settings-back:focus-visible {
+  border-color: var(--splat-kit-back-focus);
+  outline: 3px solid
+    color-mix(in srgb, var(--splat-kit-back-focus) 30%, transparent);
+}
+
+.splat-drawer-body.splat-kit-settings:not([hidden]) {
+  display: grid;
+  gap: 12px;
+}
+
+.splat-kit-note {
+  color: var(--splat-drawer-quiet);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.splat-kit-picks {
+  display: grid;
+  gap: 8px;
+}
+
+.splat-kit-picks-name {
+  color: var(--splat-drawer-ink);
+  font-weight: 800;
+}
+
+.splat-kit-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.splat-kit-tile-picture {
+  display: block;
+  width: 44px;
+  height: auto;
+  overflow: visible;
+}
+
+/* A fun part that is not unlocked yet: its picture is pale, behind a
+   padlock where a picked tile has its check mark. */
+.splat-kit-locked-tile .splat-kit-tile-picture {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.splat-kit-locked-tile .splat-kit-tile-picture * {
+  animation: none;
+}
+
+.splat-kit-padlock {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--splat-drawer-quiet);
+  transform: translateY(-50%);
+}
+
+/* On a drawer's pale row, a white wire shows by this dark edge round it. */
+.splat-kit-wire-edge {
+  fill: none;
+  stroke: var(--splat-drawer-quiet);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+/* On a drawer's pale row, a leg is dark enough to see. */
+.splat-kit-tile-picture .splat-kit-leg {
+  stroke: var(--splat-drawer-quiet);
+}
+
+/* ---- the board ---- */
+
+.splat-kit-bench {
+  grid-area: bench;
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  align-content: start;
+  /* On a phone a big board is wider than its room, and scrolls sideways. */
+  overflow-x: auto;
+}
+
+/* Something of the page's own over the top of the board: a prize, say. */
+.splat-kit-overlay {
+  z-index: 2;
+  grid-area: bench;
+  align-self: start;
+  justify-self: center;
+  margin-top: 8px;
+  pointer-events: none;
+}
+
+.splat-kit-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.splat-kit-board text {
+  font-family: var(--splat-font, inherit);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* The battery's signs are smaller here than in the circuit builder. */
+.splat-kit-board .splat-toy-battery text {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* The short wire from a built-in part to each of its ports. */
+.splat-kit-trace {
+  fill: none;
+  stroke: var(--splat-toy-dim);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+[data-hot] > g > .splat-kit-trace {
+  stroke: var(--splat-toy-red);
+}
+
+.splat-kit-built-in-name {
+  fill: var(--splat-toy-quiet);
+}
+
+.splat-kit-board .splat-kit-port-sign {
+  fill: var(--splat-toy-quiet);
+  font-size: 17px;
+}
+
+/* A battery end's volts: more to read than a plus sign, so smaller. */
+.splat-kit-board .splat-kit-port-sign[data-volts] {
+  font-size: 13px;
+}
+
+/* A knob, a switch or a push button: worked there on the board. */
+.splat-kit-control {
+  cursor: pointer;
+  outline: none;
+}
+
+/* A knob is spun round with the pointer, so a finger on it scrolls nothing. */
+.splat-kit-control[data-kind="knob"],
+.splat-kit-control[data-kind="light"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.splat-kit-control[data-kind="knob"]:active,
+.splat-kit-control[data-kind="light"]:active {
+  cursor: grabbing;
+}
+
+.splat-kit-control[data-kind="button"] {
+  touch-action: none;
+}
+
+/* Easier to press than it looks: this is its whole press. */
+.splat-kit-control-press {
+  fill: transparent;
+}
+
+.splat-kit-control:hover .splat-kit-control-press,
+.splat-kit-control:focus-visible .splat-kit-control-press {
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.splat-kit-control:focus-visible .splat-kit-control-press {
+  stroke: var(--splat-focus-on-fill);
+}
+
+.splat-kit-knob-part circle {
+  fill: var(--splat-toy-part);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2.5;
+}
+
+/* The arc round a knob: all of it dim, and bright as far as it is turned up. */
+.splat-kit-knob-part .splat-kit-knob-dial {
+  fill: none;
+  stroke: var(--splat-toy-dim);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.splat-kit-knob-part .splat-kit-knob-dial[data-up] {
+  stroke: var(--splat-toy-bright);
+}
+
+.splat-kit-knob-part line {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* A light sensor: its face is as bright as the light on it. */
+.splat-kit-light-part circle {
+  fill: color-mix(
+    in srgb,
+    var(--splat-kit-yellow) var(--splat-kit-shine),
+    var(--splat-toy-well)
+  );
+}
+
+.splat-kit-light-part path:not(.splat-kit-knob-dial) {
+  fill: none;
+  stroke: var(--splat-kit-band);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.splat-kit-buzzer-part circle {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2.5;
+}
+
+.splat-kit-buzzer-part .splat-kit-buzzer-hole {
+  fill: var(--splat-toy-dim);
+  stroke: none;
+}
+
+.splat-kit-buzzer-part[data-on] .splat-kit-buzzer-hole {
+  fill: var(--splat-toy-bright);
+}
+
+/* The sound coming off a buzzer. */
+.splat-kit-buzzer-part path {
+  fill: none;
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.splat-kit-meter-part rect {
+  fill: var(--splat-toy-part);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+}
+
+.splat-kit-meter-part .splat-kit-meter-glass {
+  fill: var(--splat-toy-well);
+  stroke: none;
+}
+
+.splat-kit-board .splat-kit-meter-part text {
+  fill: var(--splat-toy-bright);
+  font-size: 13px;
+  dominant-baseline: middle;
+}
+
+.splat-kit-meter-part .splat-kit-meter-red {
+  fill: var(--splat-kit-red);
+}
+
+.splat-kit-meter-part .splat-kit-meter-black {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1;
+}
+
+/* A speaker: a little cone, with sound coming off it while it sounds. */
+.splat-kit-speaker-part rect,
+.splat-kit-speaker-part path:not(.splat-kit-sound-waves) {
+  fill: var(--splat-toy-part);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.splat-kit-speaker-part .splat-kit-sound-waves {
+  fill: none;
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* A two-way switch, and a relay's switch: an arm from the middle end to one
+   of the other two. */
+.splat-kit-toggle-part circle {
+  fill: var(--splat-toy-quiet);
+}
+
+.splat-kit-toggle-part line {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.splat-kit-toggle-part .splat-kit-relay-coil {
+  fill: var(--splat-toy-part);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+}
+
+.splat-kit-toggle-part .splat-kit-relay-turns {
+  fill: none;
+  stroke: var(--splat-kit-resistor);
+  stroke-width: 2.5;
+}
+
+/* What the coil pulls the arm with: bright while it pulls. */
+.splat-kit-toggle-part .splat-kit-relay-pull {
+  fill: none;
+  stroke: var(--splat-toy-dim);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+
+.splat-kit-toggle-part[data-on] .splat-kit-relay-pull {
+  stroke: var(--splat-toy-bright);
+}
+
+/* A number display: a dark glass that shows its number while it has power. */
+.splat-kit-display-part rect {
+  fill: var(--splat-toy-part);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+}
+
+.splat-kit-display-part .splat-kit-meter-glass {
+  fill: var(--splat-toy-well);
+  stroke: none;
+}
+
+.splat-kit-board .splat-kit-display-part text {
+  fill: var(--splat-kit-led-red);
+  font-size: 30px;
+  dominant-baseline: middle;
+}
+
+/* What is written by the ends of a part that has more than two. */
+.splat-kit-board .splat-kit-end-mark {
+  fill: var(--splat-toy-quiet);
+  font-size: 11px;
+}
+
+/* A rail: a long strip with a line of its color along it. */
+.splat-kit-rail-line {
+  fill: none;
+  stroke: var(--splat-kit-rail-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.splat-kit-junction[data-rail="red"] {
+  --splat-kit-rail-color: var(--splat-kit-red);
+}
+
+.splat-kit-junction[data-rail="blue"] {
+  --splat-kit-rail-color: var(--splat-kit-blue);
+}
+
+/* A chip: a dark box between its two rows of legs. */
+.splat-kit-chip rect,
+.splat-kit-chip-body {
+  fill: var(--splat-kit-transistor);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+}
+
+.splat-kit-chip-leg {
+  fill: none;
+  stroke: var(--splat-kit-metal);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.splat-kit-tile-picture .splat-kit-chip-leg {
+  stroke: var(--splat-drawer-quiet);
+  stroke-width: 2;
+}
+
+.splat-kit-chip-dot {
+  fill: var(--splat-kit-white);
+}
+
+.splat-kit-chip-notch {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+}
+
+/* A chip's words have an edge of the chip's own color, so that they read
+   over a wire that crosses the chip. */
+.splat-kit-chip-words text {
+  paint-order: stroke;
+  stroke: var(--splat-kit-transistor);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.splat-kit-board .splat-kit-chip-name {
+  fill: var(--splat-kit-white);
+  font-size: 13px;
+  dominant-baseline: middle;
+}
+
+.splat-kit-board .splat-kit-chip-leg-word {
+  fill: var(--splat-kit-metal);
+  font-size: 9.5px;
+}
+
+.splat-kit-thing[data-selected] .splat-kit-chip-body {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+}
+
+.splat-kit-thing-body:hover .splat-kit-chip-body,
+.splat-kit-thing-body:focus-visible .splat-kit-chip-body {
+  stroke: var(--splat-toy-bright);
+}
+
+/* Where a chip in hand would sit. */
+.splat-kit-chip-seat {
+  fill: none;
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+  stroke-dasharray: 7 7;
+  pointer-events: none;
+}
+
+.splat-kit-chip-seat[data-full] {
+  stroke: var(--splat-toy-red);
+}
+
+.splat-kit-button-part rect {
+  fill: var(--splat-toy-part);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+}
+
+.splat-kit-button-part .splat-kit-button-cap {
+  fill: var(--splat-kit-blue);
+}
+
+.splat-kit-button-part[data-on] .splat-kit-button-cap {
+  fill: var(--splat-toy-bright);
+}
+
+/* ---- junctions: a port, or a column of breadboard ---- */
+
+.splat-kit-junction {
+  cursor: pointer;
+  outline: none;
+}
+
+.splat-kit-row {
+  fill: var(--splat-kit-breadboard);
+  stroke: var(--splat-kit-breadboard-edge);
+  stroke-width: 2;
+}
+
+.splat-kit-board .splat-kit-row-number {
+  fill: var(--splat-toy-dim);
+  font-size: 11px;
+}
+
+.splat-kit-hole {
+  fill: var(--splat-toy-well);
+}
+
+.splat-kit-hole[data-used] {
+  fill: var(--splat-kit-metal);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1.5;
+}
+
+/* The hole the leg in hand would go in. */
+.splat-kit-hole[data-aim] {
+  fill: var(--splat-toy-bright);
+  stroke: var(--splat-toy-well);
+  stroke-width: 2;
+}
+
+/* A port is easier to press than it looks: this is its whole press. */
+.splat-kit-port-press {
+  fill: transparent;
+}
+
+.splat-kit-port {
+  fill: var(--splat-kit-metal);
+  stroke: var(--splat-toy-well);
+  stroke-width: 2;
+}
+
+.splat-kit-junction:hover .splat-kit-row,
+.splat-kit-junction:hover .splat-kit-port,
+.splat-kit-junction:focus-visible .splat-kit-row,
+.splat-kit-junction:focus-visible .splat-kit-port {
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 3;
+}
+
+.splat-kit-junction:focus-visible .splat-kit-row,
+.splat-kit-junction:focus-visible .splat-kit-port {
+  stroke: var(--splat-focus-on-fill);
+}
+
+.splat-kit-junction[data-picked] .splat-kit-row,
+.splat-kit-junction[data-picked] .splat-kit-port {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 4;
+}
+
+.splat-kit-junction[data-full] .splat-kit-row,
+.splat-kit-junction[data-full] .splat-kit-port {
+  stroke: var(--splat-toy-red);
+  stroke-width: 4;
+}
+
+/* ---- what is placed ---- */
+
+.splat-kit-thing path {
+  pointer-events: none;
+}
+
+/* A wire is a tube with a colored coat, and dots of electricity in it. */
+.splat-kit-wire,
+.splat-kit-wire-inside,
+.splat-kit-leg,
+.splat-kit-reach {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.splat-kit-wire {
+  stroke: var(--splat-kit-wire-coat, var(--splat-kit-yellow));
+  stroke-width: 9;
+}
+
+.splat-kit-wire-inside {
+  stroke: var(--splat-toy-well);
+  stroke-width: 4.5;
+}
+
+.splat-kit [data-color="yellow"] {
+  --splat-kit-wire-coat: var(--splat-kit-yellow);
+}
+
+.splat-kit [data-color="blue"] {
+  --splat-kit-wire-coat: var(--splat-kit-blue);
+}
+
+.splat-kit [data-color="red"] {
+  --splat-kit-wire-coat: var(--splat-kit-red);
+  --splat-kit-led-light: var(--splat-kit-led-red);
+}
+
+.splat-kit [data-color="green"] {
+  --splat-kit-wire-coat: var(--splat-kit-green);
+  --splat-kit-led-light: var(--splat-kit-led-green);
+}
+
+.splat-kit [data-color="white"] {
+  --splat-kit-wire-coat: var(--splat-kit-white);
+}
+
+.splat-kit-wire-sleeve {
+  fill: var(--splat-kit-wire-coat, var(--splat-kit-yellow));
+  stroke: var(--splat-toy-well);
+  stroke-width: 1.5;
+}
+
+/* A part's two legs: bare metal. */
+.splat-kit-leg {
+  stroke: var(--splat-kit-metal);
+  stroke-width: 3.5;
+}
+
+[data-hot] > .splat-kit-wire,
+[data-hot] > .splat-kit-leg {
+  stroke: var(--splat-toy-red);
+}
+
+/* The dots in a wire or a leg are smaller than the Circuit builder's. */
+.splat-kit .splat-kit-dots {
+  stroke-width: 3.5;
+  stroke-dasharray: 0 12;
+  pointer-events: none;
+}
+
+.splat-kit-thing-body {
+  cursor: pointer;
+  outline: none;
+}
+
+/* While a part is half placed, a press goes through to the junction under. */
+.splat-kit-board[data-placing] .splat-kit-thing-body {
+  pointer-events: none;
+}
+
+.splat-kit-thing-press {
+  fill: transparent;
+}
+
+.splat-kit-thing-body:hover .splat-kit-thing-press,
+.splat-kit-thing-body:focus-visible .splat-kit-thing-press {
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.splat-kit-thing-body:focus-visible .splat-kit-thing-press {
+  stroke: var(--splat-focus-on-fill);
+}
+
+.splat-kit-thing[data-selected] .splat-kit-thing-press {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.splat-kit-board .splat-kit-thing-word {
+  fill: var(--splat-toy-quiet);
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--splat-toy-board-bottom);
+  stroke-width: 3;
+}
+
+.splat-kit-board .splat-kit-thing-word[data-on] {
+  fill: var(--splat-toy-bright);
+}
+
+.splat-kit-resistor rect {
+  fill: var(--splat-kit-resistor);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1.5;
+}
+
+.splat-kit-resistor line {
+  stroke: var(--splat-kit-band);
+  stroke-width: 3;
+}
+
+.splat-kit-resistor line[data-band="black"] {
+  stroke: var(--splat-kit-band-black);
+}
+
+.splat-kit-resistor line[data-band="brown"] {
+  stroke: var(--splat-kit-band-brown);
+}
+
+.splat-kit-resistor line[data-band="red"] {
+  stroke: var(--splat-kit-band-red);
+}
+
+.splat-kit-resistor line[data-band="orange"] {
+  stroke: var(--splat-kit-band-orange);
+}
+
+.splat-kit-resistor line[data-band="yellow"] {
+  stroke: var(--splat-kit-band-yellow);
+}
+
+.splat-kit-resistor line[data-band="green"] {
+  stroke: var(--splat-kit-band-green);
+}
+
+.splat-kit-resistor line[data-band="blue"] {
+  stroke: var(--splat-kit-band-blue);
+}
+
+.splat-kit-resistor line[data-band="violet"] {
+  stroke: var(--splat-kit-band-violet);
+}
+
+.splat-kit-resistor line[data-band="gray"] {
+  stroke: var(--splat-kit-band-gray);
+}
+
+.splat-kit-resistor line[data-band="white"] {
+  stroke: var(--splat-kit-band-white);
+}
+
+/* A capacitor is a little can, with a pale stripe by its minus leg. */
+.splat-kit-capacitor rect {
+  fill: var(--splat-kit-capacitor);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1.5;
+}
+
+.splat-kit-capacitor .splat-kit-capacitor-stripe {
+  fill: var(--splat-kit-white);
+  stroke: none;
+}
+
+.splat-kit-diode rect {
+  fill: var(--splat-kit-diode);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+}
+
+.splat-kit-diode .splat-kit-diode-band {
+  fill: var(--splat-kit-metal);
+  stroke: none;
+}
+
+/* A transistor stands up: a black half-round with its legs' letters on it. */
+.splat-kit-transistor path {
+  fill: var(--splat-kit-transistor);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+}
+
+.splat-kit-board .splat-kit-transistor text,
+.splat-kit-tile-picture .splat-kit-transistor text {
+  fill: var(--splat-kit-white);
+  font-family: var(--splat-font, inherit);
+  font-size: 7px;
+  font-weight: 800;
+  line-height: 1;
+  text-anchor: middle;
+}
+
+/* An LED is dark glass until it lights, then its own color. */
+.splat-kit-led-dome {
+  fill: color-mix(
+    in srgb,
+    var(--splat-kit-led-light) 30%,
+    var(--splat-toy-well)
+  );
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+}
+
+.splat-kit-led[data-level="dim"] .splat-kit-led-dome {
+  fill: color-mix(
+    in srgb,
+    var(--splat-kit-led-light) 65%,
+    var(--splat-toy-well)
+  );
+}
+
+.splat-kit-led[data-level="bright"] .splat-kit-led-dome,
+.splat-kit-led[data-level="extra"] .splat-kit-led-dome {
+  fill: var(--splat-kit-led-light);
+}
+
+.splat-kit-led-halo {
+  fill: var(--splat-kit-led-light);
+  opacity: 0.35;
+}
+
+.splat-kit-led[data-burnt] .splat-kit-led-dome {
+  fill: var(--splat-toy-dim);
+}
+
+.splat-kit-led-crack {
+  fill: none;
+  stroke: var(--splat-toy-well);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/*
+ * The fun parts. An LED sign is a dark case, with its word or shape in lights that are amber when lit.
+ */
+.splat-kit-sign-case {
+  fill: var(--splat-kit-diode);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+}
+
+.splat-kit-sign-lights {
+  fill: color-mix(in srgb, var(--splat-kit-sign) 24%, var(--splat-kit-diode));
+}
+
+.splat-kit text.splat-kit-sign-lights {
+  font-family: var(--splat-font, inherit);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.splat-kit-sign[data-level="dim"] .splat-kit-sign-lights {
+  fill: color-mix(in srgb, var(--splat-kit-sign) 62%, var(--splat-kit-diode));
+}
+
+.splat-kit-sign[data-level="bright"] .splat-kit-sign-lights,
+.splat-kit-sign[data-level="extra"] .splat-kit-sign-lights {
+  fill: var(--splat-kit-sign);
+}
+
+.splat-kit-sign-halo {
+  fill: var(--splat-kit-sign);
+  opacity: 0.3;
+}
+
+.splat-kit-sign[data-burnt] .splat-kit-sign-lights {
+  fill: var(--splat-toy-dim);
+}
+
+/*
+ * A mini lava lamp: its blobs lie at the foot of the glass when it is cold,
+ * and rise and fall when it is warm, faster the warmer it is. Its glow comes
+ * up slowly, as a real one warms.
+ */
+.splat-kit-lamp {
+  --splat-kit-lamp-color: var(--splat-kit-lamp-purple);
+}
+
+.splat-kit-lamp[data-color="green"] {
+  --splat-kit-lamp-color: var(--splat-kit-green);
+}
+
+.splat-kit-lamp[data-color="orange"] {
+  --splat-kit-lamp-color: var(--splat-kit-lamp-orange);
+}
+
+.splat-kit-lamp-glow {
+  fill: var(--splat-kit-lamp-color);
+  stroke: var(--splat-kit-lamp-color);
+  stroke-width: 9;
+  stroke-linejoin: round;
+  opacity: calc(var(--splat-kit-lamp-warmth, 0) * 0.4);
+  transition: opacity 3s ease;
+}
+
+.splat-kit-lamp-glass {
+  fill: color-mix(
+    in srgb,
+    var(--splat-kit-lamp-color) 20%,
+    var(--splat-toy-well)
+  );
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.splat-kit-lamp-blob {
+  fill: var(--splat-kit-lamp-color);
+  opacity: calc(0.5 + var(--splat-kit-lamp-warmth, 0) * 0.5);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 3s ease;
+}
+
+.splat-kit-lamp[data-warm] .splat-kit-lamp-blob {
+  animation: splat-kit-lamp-rise var(--splat-kit-lamp-beat, 6s) ease-in-out
+    infinite alternate;
+}
+
+.splat-kit-lamp[data-warm] .splat-kit-lamp-blob[data-blob="1"] {
+  animation-name: splat-kit-lamp-rise-high;
+  animation-delay: -1.3s;
+}
+
+.splat-kit-lamp[data-warm] .splat-kit-lamp-blob[data-blob="2"] {
+  animation-name: splat-kit-lamp-rise-low;
+  animation-delay: -2.9s;
+}
+
+@keyframes splat-kit-lamp-rise {
+  to {
+    transform: translate(1.5px, -20px) scale(0.85);
+  }
+}
+
+@keyframes splat-kit-lamp-rise-high {
+  to {
+    transform: translate(-2.5px, -25px);
+  }
+}
+
+@keyframes splat-kit-lamp-rise-low {
+  from {
+    transform: translateY(2px);
+  }
+
+  to {
+    transform: translate(1px, -14px) scale(1.2);
+  }
+}
+
+.splat-kit-lamp-metal {
+  fill: var(--splat-kit-metal);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/*
+ * A mini rocket launcher: a pad with a rocket on it. A rocket in flight goes
+ * up off the board with its flame lit, and comes back down under a
+ * parachute. A fuse that fizzled out leaves a puff of smoke.
+ */
+.splat-kit-launcher-pad {
+  fill: var(--splat-kit-metal);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1;
+}
+
+.splat-kit-launcher-rail {
+  fill: none;
+  stroke: var(--splat-kit-metal);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.splat-kit-rocket-body {
+  fill: var(--splat-kit-white);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1;
+}
+
+.splat-kit-rocket-nose,
+.splat-kit-rocket-fin {
+  fill: var(--splat-kit-red);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.splat-kit-rocket-window {
+  fill: var(--splat-kit-blue);
+  stroke: var(--splat-toy-well);
+  stroke-width: 0.8;
+}
+
+.splat-kit-rocket-flame {
+  fill: var(--splat-kit-yellow);
+  opacity: 0;
+}
+
+.splat-kit-rocket-chute {
+  fill: var(--splat-kit-blue);
+  stroke: var(--splat-kit-white);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.splat-kit-rocket[data-flying] {
+  animation: splat-kit-rocket-flight 4.2s linear both;
+}
+
+.splat-kit-rocket[data-flying] .splat-kit-rocket-flame {
+  animation: splat-kit-rocket-burn 4.2s linear both;
+}
+
+.splat-kit-rocket[data-flying] .splat-kit-rocket-chute {
+  animation: splat-kit-rocket-float 4.2s linear both;
+}
+
+@keyframes splat-kit-rocket-flight {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
+  }
+
+  28%,
+  40% {
+    transform: translateY(-560px);
+  }
+
+  55% {
+    transform: translate(9px, -400px);
+  }
+
+  70% {
+    transform: translate(-8px, -250px);
+  }
+
+  85% {
+    transform: translate(6px, -105px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes splat-kit-rocket-burn {
+  0%,
+  27% {
+    opacity: 1;
+  }
+
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splat-kit-rocket-float {
+  0%,
+  39% {
+    opacity: 0;
+  }
+
+  40%,
+  97% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.splat-kit-rocket-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splat-kit-rocket-puff 0.9s ease-out both;
+}
+
+.splat-kit-rocket-puff circle {
+  fill: var(--splat-toy-quiet);
+}
+
+@keyframes splat-kit-rocket-puff {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.5);
+  }
+}
+
+/*
+ * Calm, and a device that asks for less motion: nothing moves. A warm lamp's
+ * blobs are part way up, a rocket in flight is shown off its pad with its
+ * flame lit, and a fizzle is a puff that stays a moment. The words under
+ * each part say what it is doing.
+ */
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-lamp-glow,
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-lamp-blob {
+  transition: none;
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-lamp[data-warm]
+  .splat-kit-lamp-blob {
+  animation: none;
+  transform: translateY(-9px);
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-rocket[data-flying] {
+  animation: none;
+  transform: translateY(-30px);
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-rocket[data-flying]
+  .splat-kit-rocket-flame {
+  animation: none;
+  opacity: 1;
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-rocket[data-flying]
+  .splat-kit-rocket-chute {
+  animation: none;
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-kit-rocket-puff {
+  animation: none;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splat-kit-lamp-glow,
+  .splat-kit-lamp-blob {
+    transition: none;
+  }
+
+  .splat-kit-lamp[data-warm] .splat-kit-lamp-blob {
+    animation: none;
+    transform: translateY(-9px);
+  }
+
+  .splat-kit-rocket[data-flying] {
+    animation: none;
+    transform: translateY(-30px);
+  }
+
+  .splat-kit-rocket[data-flying] .splat-kit-rocket-flame {
+    animation: none;
+    opacity: 1;
+  }
+
+  .splat-kit-rocket[data-flying] .splat-kit-rocket-chute {
+    animation: none;
+  }
+
+  .splat-kit-rocket-puff {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* On the board it may lie over the pale breadboard, so it has a dark edge. */
+.splat-kit-board .splat-kit-led-plus {
+  paint-order: stroke;
+  stroke: var(--splat-toy-board-bottom);
+  stroke-width: 3;
+}
+
+.splat-kit-board .splat-kit-led-plus,
+.splat-kit-tile-picture .splat-kit-led-plus {
+  fill: var(--splat-toy-quiet);
+  font-family: var(--splat-font, inherit);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  text-anchor: middle;
+}
+
+.splat-kit-tile-picture .splat-kit-led-plus {
+  fill: var(--splat-drawer-quiet);
+}
+
+/* The part in hand, from its first leg to the pointer. */
+.splat-kit-reach {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 4;
+  stroke-dasharray: 7 7;
+  pointer-events: none;
+}
+
+.splat-kit-reach[data-full] {
+  stroke: var(--splat-toy-red);
+}

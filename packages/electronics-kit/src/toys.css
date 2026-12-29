@@ -1,0 +1,1383 @@
+/*
+ * The styles of the toys in @splatlabsgames/electronics-kit: bit switches, logic
+ * gates, one pixel, the tiny CPU and the circuit builder. Each sits on the
+ * stage of a WidgetFrame (@splatlabsgames/ui, whose styles.css it needs too). A
+ * toy is a dark board, like a circuit board, with pale words and white parts on
+ * it. A part that is on is bright yellow, and always says so in words too.
+ *
+ * Every class and variable starts with "splat-", so it can't change the page
+ * it is on.
+ */
+
+.splat-toy {
+  /* The board's own colors: no shared one is this dark. */
+  --splat-toy-board-top: #2b2a63;
+  --splat-toy-board-bottom: #241c45;
+  --splat-toy-well: #15112e;
+  --splat-toy-quiet: #d9e8ff;
+  --splat-toy-bright: #ffe25c;
+  --splat-toy-dim: #6f7bb0;
+  --splat-toy-part: #3a3a78;
+  /* The three lights of a pixel, for the sliders. */
+  --splat-toy-red: #ff5a4f;
+  --splat-toy-green: #45d16b;
+  --splat-toy-blue: #5aa2ff;
+  /* A battery, in the circuit builder and the electronics kit. */
+  --splat-toy-battery: #f2a93b;
+
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 14px;
+  color: var(--splat-ink-on-fill);
+  font-family: var(--splat-font, inherit);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  background: linear-gradient(
+    var(--splat-toy-board-top),
+    var(--splat-toy-board-bottom)
+  );
+}
+
+.splat-toy[data-narrow] {
+  gap: 10px;
+  padding: 10px;
+}
+
+:where(.splat-toy),
+:where(.splat-toy) :where(*) {
+  box-sizing: border-box;
+}
+
+.splat-toy p,
+.splat-toy figure {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * A page may style every list in its text, so each list here is named with two
+ * classes, to outrank that.
+ */
+.splat-toy .splat-toy-targets,
+.splat-toy .splat-toy-program ol,
+.splat-toy .splat-toy-memory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Words for a screen reader only. */
+.splat-toy-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* What the block is, or what to do, at its top. */
+.splat-toy-about {
+  color: var(--splat-toy-quiet);
+  font-weight: 700;
+}
+
+/* What is asked for now, and what just happened. One height, so nothing jumps. */
+.splat-toy-ask {
+  min-height: 41px;
+  color: var(--splat-toy-quiet);
+  font-weight: 700;
+}
+
+.splat-toy-ask strong {
+  color: var(--splat-toy-bright);
+  font-size: 17px;
+}
+
+.splat-toy-heading {
+  color: var(--splat-toy-bright);
+  font-family: var(--splat-title-font, var(--splat-font, inherit));
+  font-size: 17px;
+  font-weight: var(--splat-title-weight, 800);
+  line-height: 1.2;
+  text-shadow: 0 2px 0 var(--splat-brand-edge);
+}
+
+/* A little switch: a track with a knob that is up or across when on. */
+.splat-toy-lever {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  background: var(--splat-toy-well);
+  border: 2px solid var(--splat-toy-dim);
+  border-radius: 999px;
+}
+
+.splat-toy-knob {
+  position: absolute;
+  display: block;
+  background: var(--splat-toy-dim);
+  border-radius: 50%;
+  transition:
+    top 0.12s,
+    left 0.12s;
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"]) .splat-toy-knob {
+  transition: none;
+}
+
+[aria-checked="true"] > .splat-toy-lever {
+  border-color: var(--splat-toy-bright);
+}
+
+[aria-checked="true"] > .splat-toy-lever > .splat-toy-knob {
+  background: var(--splat-toy-bright);
+}
+
+/* ---- Bit switches ---- */
+
+/* The numbers or letters to make, with a check on each one made. */
+.splat-toy .splat-toy-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.splat-toy-targets li {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 22px;
+  padding: 3px 10px;
+  justify-content: center;
+  color: var(--splat-toy-quiet);
+  font-size: 16px;
+  background: var(--splat-toy-part);
+  border: 2px solid var(--splat-toy-part);
+  border-radius: 999px;
+}
+
+.splat-toy-targets li[data-now] {
+  color: var(--splat-ink-on-fill);
+  border-color: var(--splat-ink-on-fill);
+}
+
+.splat-toy-targets li[data-done] {
+  color: var(--splat-ink);
+  background: var(--splat-good-soft);
+  border-color: var(--splat-good-soft);
+}
+
+.splat-toy-bits {
+  display: grid;
+  grid-template-columns: repeat(var(--splat-toy-count), minmax(0, 76px));
+  gap: clamp(4px, 1.6cqw, 12px);
+  justify-content: center;
+}
+
+.splat-toy-bit {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  min-width: 0;
+  padding: 8px 2px;
+  color: var(--splat-toy-quiet);
+  font: inherit;
+  background: var(--splat-toy-part);
+  border: 2px solid var(--splat-toy-part);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.splat-toy-bit:hover:not(:disabled) {
+  border-color: var(--splat-toy-quiet);
+}
+
+.splat-toy-bit:focus-visible,
+.splat-toy-gate-switch:focus-visible,
+.splat-toy-gap-button:focus-visible,
+.splat-toy-tray-part:focus-visible {
+  outline: 3px solid var(--splat-focus-on-fill);
+  outline-offset: 2px;
+}
+
+.splat-toy-bit:disabled {
+  cursor: default;
+}
+
+/* What the switch is worth, over it. */
+.splat-toy-bit-worth {
+  font-size: clamp(13px, 4cqw, 20px);
+  line-height: 1;
+}
+
+.splat-toy-bit .splat-toy-lever {
+  width: clamp(22px, 5.4cqw, 34px);
+  height: clamp(46px, 11cqw, 66px);
+}
+
+.splat-toy-bit .splat-toy-knob {
+  left: 2px;
+  right: 2px;
+  top: calc(100% - 2px - (clamp(22px, 5.4cqw, 34px) - 8px));
+  aspect-ratio: 1;
+}
+
+.splat-toy-bit[aria-checked="true"] .splat-toy-knob {
+  top: 2px;
+}
+
+/* Its bit, under it: 1 or 0. */
+.splat-toy-bit-digit {
+  font-family: var(--splat-font, inherit);
+  font-weight: 900;
+  line-height: 1;
+  font-size: clamp(22px, 5.6cqw, 32px);
+}
+
+.splat-toy-bit[aria-checked="true"] {
+  color: var(--splat-toy-bright);
+}
+
+/* The sum the switches make, then the number, then its letter. */
+.splat-toy-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.splat-toy-sum {
+  display: grid;
+  flex: 1 1 200px;
+  place-items: center;
+  min-height: 62px;
+  padding: 4px 12px;
+  box-sizing: border-box;
+  color: var(--splat-toy-quiet);
+  font-size: 17px;
+  text-align: center;
+  background: var(--splat-toy-well);
+  border-radius: 12px;
+}
+
+.splat-toy-readout {
+  display: grid;
+  justify-items: center;
+  min-width: 92px;
+  padding: 4px 12px;
+  box-sizing: border-box;
+  color: var(--splat-ink);
+  font-size: 13px;
+  background: var(--splat-paper);
+  border-radius: 12px;
+}
+
+.splat-toy-readout strong {
+  font-family: var(--splat-font, inherit);
+  font-weight: 900;
+  line-height: 1;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+/* No letter for this number: said small. */
+.splat-toy-readout strong[data-empty] {
+  font-family: var(--splat-font, inherit);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 2.3;
+  color: var(--splat-ink-quiet);
+}
+
+/* ---- One pixel ---- */
+
+.splat-toy-pixel {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: 18px;
+}
+
+.splat-toy-pixel > .splat-toy-about {
+  grid-column: 1 / -1;
+}
+
+.splat-toy-pixel[data-narrow] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.splat-toy-pixel-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.splat-toy-pixel-view {
+  display: grid;
+  gap: 6px;
+  color: var(--splat-toy-quiet);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* The three lights, close up: side by side on black, as on a real screen. */
+.splat-toy-sub-pixels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  aspect-ratio: 1;
+  padding: 8%;
+  box-sizing: border-box;
+  background: var(--splat-toy-well);
+  border: 3px solid var(--splat-ink-on-fill);
+  border-radius: 14px;
+}
+
+.splat-toy-sub-pixels span {
+  border-radius: 6px;
+}
+
+/* The one color the eye mixes them into. */
+.splat-toy-mix {
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 3px solid var(--splat-ink-on-fill);
+  border-radius: 14px;
+}
+
+/* The color to match and the student's, touching, so a difference shows. */
+.splat-toy-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 3px solid var(--splat-ink-on-fill);
+  border-radius: 14px;
+}
+
+.splat-toy-compare-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.splat-toy-sliders {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+.splat-toy-slider {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 40px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--splat-toy-part);
+  border-left: 8px solid var(--splat-toy-light);
+  border-radius: 10px;
+}
+
+.splat-toy-slider[data-channel="red"] {
+  --splat-toy-light: var(--splat-toy-red);
+}
+
+.splat-toy-slider[data-channel="green"] {
+  --splat-toy-light: var(--splat-toy-green);
+}
+
+.splat-toy-slider[data-channel="blue"] {
+  --splat-toy-light: var(--splat-toy-blue);
+}
+
+.splat-toy-slider input {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--splat-toy-light);
+  cursor: pointer;
+}
+
+.splat-toy-slider input:focus-visible {
+  outline: 3px solid var(--splat-focus-on-fill);
+  outline-offset: 2px;
+}
+
+.splat-toy-slider output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---- Logic gates ---- */
+
+.splat-toy-gates {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "about about"
+    "switches truth"
+    "circuit truth"
+    "ask ask";
+  column-gap: 18px;
+}
+
+.splat-toy-gates[data-narrow] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "about"
+    "switches"
+    "circuit"
+    "truth"
+    "ask";
+}
+
+.splat-toy-gates > .splat-toy-about {
+  grid-area: about;
+}
+
+.splat-toy-gates > .splat-toy-ask {
+  grid-area: ask;
+}
+
+.splat-toy-gate-switches {
+  grid-area: switches;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.splat-toy-gate-switch,
+.splat-toy-gap-button,
+.splat-toy-tray-part {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 12px 4px 6px;
+  color: var(--splat-toy-quiet);
+  font: inherit;
+  background: var(--splat-toy-part);
+  border: 2px solid var(--splat-toy-part);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.splat-toy-gate-switch:hover,
+.splat-toy-gap-button:hover,
+.splat-toy-tray-part:hover {
+  border-color: var(--splat-toy-quiet);
+}
+
+.splat-toy-gate-switch[aria-checked="true"],
+.splat-toy-gap-button[aria-pressed="true"],
+.splat-toy-tray-part[aria-pressed="true"] {
+  color: var(--splat-ink-on-fill);
+}
+
+/* The switch's letter, as in the drawing. */
+.splat-toy-letter {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--splat-ink-on-fill);
+  background: var(--splat-toy-well);
+  border: 2px solid var(--splat-toy-dim);
+  border-radius: 50%;
+}
+
+.splat-toy-gate-switch[aria-checked="true"] .splat-toy-letter,
+.splat-toy-gap-button[aria-pressed="true"] .splat-toy-letter {
+  color: var(--splat-ink);
+  background: var(--splat-toy-bright);
+  border-color: var(--splat-toy-bright);
+}
+
+.splat-toy-gate-switch .splat-toy-lever {
+  width: 42px;
+  height: 24px;
+}
+
+.splat-toy-gate-switch .splat-toy-knob {
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+}
+
+.splat-toy-gate-switch[aria-checked="true"] .splat-toy-knob {
+  left: 20px;
+}
+
+.splat-toy-gate-switch-state {
+  min-width: 26px;
+}
+
+.splat-toy-circuit {
+  grid-area: circuit;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.splat-toy-circuit text,
+.splat-toy-loop-drawing text {
+  font-family: var(--splat-font, inherit);
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+/* A wire that carries nothing is thin and dim. One that is on is thick. */
+.splat-toy-wire {
+  fill: none;
+  stroke: var(--splat-toy-dim);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.splat-toy-wire[data-on] {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 5;
+}
+
+.splat-toy-join {
+  fill: var(--splat-toy-dim);
+}
+
+.splat-toy-join[data-on] {
+  fill: var(--splat-toy-bright);
+}
+
+.splat-toy-port circle {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-dim);
+  stroke-width: 2;
+}
+
+.splat-toy-port text {
+  fill: var(--splat-ink-on-fill);
+}
+
+.splat-toy-port[data-on] circle {
+  fill: var(--splat-toy-bright);
+  stroke: var(--splat-toy-bright);
+}
+
+.splat-toy-port[data-on] text {
+  fill: var(--splat-ink);
+}
+
+.splat-toy-gate path,
+.splat-toy-gate circle {
+  fill: var(--splat-paper);
+  stroke: var(--splat-toy-dim);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.splat-toy-gate .splat-toy-gate-back {
+  fill: none;
+}
+
+.splat-toy-gate[data-on] path,
+.splat-toy-gate[data-on] circle {
+  fill: var(--splat-accent-soft);
+  stroke: var(--splat-toy-bright);
+  stroke-width: 4;
+}
+
+.splat-toy-gate[data-on] .splat-toy-gate-back {
+  fill: none;
+}
+
+.splat-toy-gate text {
+  fill: var(--splat-ink);
+}
+
+.splat-toy-lamp circle {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-dim);
+  stroke-width: 3;
+}
+
+.splat-toy-lamp[data-on] circle {
+  fill: var(--splat-toy-bright);
+  stroke: var(--splat-ink-on-fill);
+}
+
+.splat-toy-lamp line {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.splat-toy-lamp text {
+  fill: var(--splat-toy-quiet);
+  font-size: 12px;
+}
+
+.splat-toy-lamp .splat-toy-lamp-state {
+  fill: var(--splat-ink-on-fill);
+  font-size: 13px;
+}
+
+.splat-toy-lamp[data-on] .splat-toy-lamp-state {
+  fill: var(--splat-toy-bright);
+}
+
+.splat-toy-truth {
+  grid-area: truth;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.splat-toy-gates[data-narrow] .splat-toy-truth {
+  justify-items: start;
+}
+
+.splat-toy-truth table {
+  color: var(--splat-ink);
+  font-size: 14px;
+  text-align: center;
+  background: var(--splat-paper);
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.splat-toy-truth th {
+  min-width: 34px;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1.2;
+  background: var(--splat-tint-strong);
+}
+
+.splat-toy-truth td {
+  padding: 5px 8px;
+  color: var(--splat-ink-quiet);
+  border-top: 1px solid var(--splat-edge-soft);
+}
+
+.splat-toy-truth td[data-on] {
+  color: var(--splat-ink);
+}
+
+/* What the lamp does: the answer column. */
+.splat-toy-truth .splat-toy-truth-lamp {
+  border-left: 2px solid var(--splat-edge);
+}
+
+/* The row the switches are on now. */
+.splat-toy-truth tr[data-now] td {
+  color: var(--splat-ink);
+  background: var(--splat-accent-soft);
+}
+
+.splat-toy-truth tr[data-now] td:first-child {
+  box-shadow: inset 5px 0 0 var(--splat-accent);
+}
+
+/* ---- The tiny CPU ---- */
+
+.splat-toy-cpu {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "about about"
+    "program machine"
+    "ask ask";
+  column-gap: 18px;
+}
+
+.splat-toy-cpu[data-narrow] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "about"
+    "program"
+    "machine"
+    "ask";
+}
+
+.splat-toy-cpu > .splat-toy-about {
+  grid-area: about;
+}
+
+.splat-toy-cpu > .splat-toy-ask {
+  grid-area: ask;
+  min-height: 61px;
+}
+
+.splat-toy-program {
+  grid-area: program;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.splat-toy .splat-toy-program ol {
+  display: grid;
+  gap: 4px;
+}
+
+.splat-toy-program li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+  padding: 2px 8px 2px 4px;
+  color: var(--splat-ink);
+  background: var(--splat-paper);
+  border: 3px solid var(--splat-paper);
+  border-radius: 10px;
+}
+
+/* The line it does next. */
+.splat-toy-program li[data-next] {
+  background: var(--splat-accent-soft);
+  border-color: var(--splat-accent);
+}
+
+/* The line it has just done. */
+.splat-toy-program li[data-done] {
+  border-color: var(--splat-edge-strong);
+}
+
+.splat-toy-line-number {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--splat-ink-on-fill);
+  font-size: 13px;
+  background: var(--splat-brand-strong);
+  border-radius: 50%;
+}
+
+.splat-toy-line-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.splat-toy-line-edit select,
+.splat-toy-memory input {
+  min-height: 30px;
+  color: var(--splat-ink);
+  font: inherit;
+  background: var(--splat-tint);
+  border: 2px solid var(--splat-edge-strong);
+  border-radius: 8px;
+}
+
+.splat-toy-line-edit select {
+  max-width: 100%;
+  padding: 0 4px;
+}
+
+.splat-toy-line-edit select:focus-visible,
+.splat-toy-memory input:focus-visible {
+  outline: 3px solid var(--splat-focus);
+  outline-offset: 1px;
+}
+
+.splat-toy-next-mark {
+  padding: 1px 8px;
+  color: var(--splat-ink);
+  font-size: 12px;
+  background: var(--splat-accent);
+  border-radius: 999px;
+}
+
+.splat-toy-machine {
+  grid-area: machine;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* On a phone the working box is one short row: its name, then its number. */
+.splat-toy-cpu[data-narrow] .splat-toy-working {
+  grid-template-columns: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.splat-toy-cpu[data-narrow] .splat-toy-working span {
+  grid-column: 1 / -1;
+}
+
+/* The CPU's own box: the chip, in the middle of things. */
+.splat-toy-working {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 8px;
+  color: var(--splat-toy-quiet);
+  font-size: 13px;
+  text-align: center;
+  background: var(--splat-toy-part);
+  border: 3px solid var(--splat-toy-bright);
+  border-radius: 14px;
+}
+
+.splat-toy-working strong {
+  min-width: 84px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  color: var(--splat-ink);
+  font-family: var(--splat-font, inherit);
+  font-weight: 900;
+  line-height: 1;
+  font-size: 36px;
+  line-height: 1.25;
+  background: var(--splat-paper);
+  border-radius: 10px;
+}
+
+.splat-toy-memory {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.splat-toy .splat-toy-memory ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+
+.splat-toy-memory li {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 4px;
+  color: var(--splat-ink);
+  font-size: 12px;
+  background: var(--splat-paper);
+  border: 3px solid var(--splat-paper);
+  border-radius: 10px;
+}
+
+.splat-toy-memory li strong,
+.splat-toy-memory li input {
+  font-family: var(--splat-font, inherit);
+  font-weight: 900;
+  line-height: 1;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.splat-toy-memory li input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* The box the last step put a number in. */
+.splat-toy-memory li[data-changed] {
+  background: var(--splat-accent-soft);
+  border-color: var(--splat-accent);
+}
+
+/* The box the puzzle is about. */
+.splat-toy-memory li[data-goal] {
+  border-style: dashed;
+  border-color: var(--splat-good);
+}
+
+/* It holds the number the puzzle asked for. */
+.splat-toy-memory li[data-solved] {
+  background: var(--splat-good-soft);
+  border-style: solid;
+}
+
+.splat-toy-goal {
+  color: var(--splat-toy-quiet);
+  font-size: 13px;
+}
+
+/* ---- Circuit builder ---- */
+
+.splat-toy-loop {
+  /* The parts' own colors: the things to test in a gap. */
+  --splat-toy-copper: #d9824a;
+  --splat-toy-lead: #9aa0b4;
+  --splat-toy-pink: #f6a0b4;
+  --splat-toy-string: #ead9b0;
+  --splat-toy-wood: #d8b07a;
+
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A long table of things tried goes beside the drawing, where there is room. */
+.splat-toy-loop > .splat-toy-truth {
+  grid-area: auto;
+  justify-items: start;
+}
+
+.splat-toy-loop[data-table]:not([data-narrow]) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 18px;
+}
+
+.splat-toy-loop[data-table]:not([data-narrow]) > .splat-toy-about,
+.splat-toy-loop[data-table]:not([data-narrow]) > .splat-toy-tray,
+.splat-toy-loop[data-table]:not([data-narrow]) > .splat-toy-ask {
+  grid-column: 1 / -1;
+}
+
+.splat-toy-loop[data-table]:not([data-narrow]) > .splat-toy-truth {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.splat-toy-loop-controls,
+.splat-toy-tray-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* A gap's button, and the switch that is in it, stay together. */
+.splat-toy-loop-control {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.splat-toy-gap-button[aria-pressed="true"],
+.splat-toy-tray-part[aria-pressed="true"] {
+  border-color: var(--splat-toy-bright);
+}
+
+/* A switch with no letter in front of its name. */
+.splat-toy-loop-switch {
+  padding-left: 14px;
+}
+
+.splat-toy-loop-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* A wire is a see-through tube, with dots of electricity in it. */
+.splat-toy-tube,
+.splat-toy-tube-inside,
+.splat-toy-electrons {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.splat-toy-tube {
+  stroke: var(--splat-toy-dim);
+  stroke-width: 11;
+}
+
+.splat-toy-tube-inside {
+  stroke: var(--splat-toy-well);
+  stroke-width: 7.5;
+}
+
+[data-hot] > .splat-toy-tube {
+  stroke: var(--splat-toy-red);
+}
+
+/*
+ * The dots are always in the wire. They shine, and move, when electricity
+ * goes round: slowly when there is little of it, fast when there is a lot.
+ */
+.splat-toy-electrons {
+  stroke: var(--splat-toy-dim);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 16;
+}
+
+/* Blue, as electrons are mostly drawn. */
+.splat-toy-electrons[data-flow] {
+  stroke: var(--splat-toy-blue);
+  animation: splat-toy-loop-flow 0.9s linear infinite;
+}
+
+.splat-toy-electrons[data-flow="dim"] {
+  animation-duration: 1.8s;
+}
+
+.splat-toy-electrons[data-flow="extra"] {
+  animation-duration: 0.45s;
+}
+
+@keyframes splat-toy-loop-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.splat-toy-loop-join {
+  fill: var(--splat-toy-dim);
+}
+
+/* What holds a part. A gap's holder has an edge, dashed while it is empty. */
+.splat-toy-holder {
+  fill: var(--splat-toy-well);
+}
+
+.splat-toy-holder[data-gap] {
+  stroke: var(--splat-toy-dim);
+  stroke-width: 2;
+}
+
+.splat-toy-holder[data-empty] {
+  stroke: var(--splat-toy-quiet);
+  stroke-dasharray: 6 5;
+}
+
+.splat-toy-pressable {
+  cursor: pointer;
+}
+
+.splat-toy-pressable:hover .splat-toy-holder {
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+}
+
+.splat-toy-holder[data-picked],
+.splat-toy-pressable:hover .splat-toy-holder[data-picked] {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+}
+
+.splat-toy-gap-words,
+.splat-toy-part-words {
+  fill: var(--splat-toy-quiet);
+}
+
+/* A press on an empty gap's words goes through to the gap under them. */
+.splat-toy-gap-words {
+  pointer-events: none;
+}
+
+.splat-toy-part-words[data-on] {
+  fill: var(--splat-toy-bright);
+}
+
+.splat-toy-gap-letter circle {
+  fill: var(--splat-toy-bright);
+}
+
+.splat-toy-gap-letter text {
+  fill: var(--splat-ink);
+  font-size: 12px;
+}
+
+/* The short wires that join a part to its holder's two ends. */
+.splat-toy-lead,
+.splat-toy-jumper {
+  fill: none;
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.splat-toy-jumper {
+  stroke-width: 5;
+}
+
+[data-flow] > .splat-toy-lead,
+[data-flow] > .splat-toy-jumper {
+  stroke: var(--splat-toy-bright);
+}
+
+.splat-toy-clip,
+.splat-toy-switch-part circle {
+  fill: var(--splat-toy-quiet);
+  stroke: var(--splat-toy-well);
+  stroke-width: 1.5;
+}
+
+.splat-toy-battery-body {
+  fill: var(--splat-toy-battery);
+}
+
+.splat-toy-battery-end {
+  fill: var(--splat-toy-red);
+}
+
+.splat-toy-battery-cap {
+  fill: var(--splat-toy-quiet);
+}
+
+.splat-toy-battery text {
+  fill: var(--splat-ink);
+  font-family: var(--splat-font, inherit);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  text-anchor: middle;
+}
+
+.splat-toy-battery .splat-toy-battery-end + text {
+  fill: var(--splat-ink-on-fill);
+}
+
+.splat-toy-bulb-glass,
+.splat-toy-fan-ring {
+  fill: var(--splat-toy-well);
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2.5;
+}
+
+.splat-toy-filament {
+  fill: none;
+  stroke: var(--splat-toy-dim);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.splat-toy-bulb[data-level="dim"] .splat-toy-bulb-glass {
+  fill: color-mix(in srgb, var(--splat-toy-bright) 38%, var(--splat-toy-well));
+}
+
+.splat-toy-bulb[data-level="dim"] .splat-toy-filament {
+  stroke: var(--splat-toy-bright);
+}
+
+.splat-toy-bulb[data-level="bright"] .splat-toy-bulb-glass,
+.splat-toy-bulb[data-level="extra"] .splat-toy-bulb-glass {
+  fill: var(--splat-toy-bright);
+  stroke: var(--splat-ink-on-fill);
+}
+
+.splat-toy-bulb[data-level="extra"] .splat-toy-bulb-glass {
+  fill: var(--splat-paper);
+  stroke: var(--splat-toy-bright);
+}
+
+.splat-toy-bulb[data-level="bright"] .splat-toy-filament,
+.splat-toy-bulb[data-level="extra"] .splat-toy-filament {
+  stroke: var(--splat-ink);
+}
+
+.splat-toy-bulb line {
+  stroke: var(--splat-toy-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.splat-toy-bulb-halo {
+  fill: var(--splat-toy-bright);
+  opacity: 0.3;
+}
+
+.splat-toy-fan-blades {
+  fill: var(--splat-toy-blue);
+}
+
+.splat-toy-fan-hub {
+  fill: var(--splat-toy-quiet);
+}
+
+.splat-toy-fan[data-level="dim"] .splat-toy-fan-blades,
+.splat-toy-fan[data-level="bright"] .splat-toy-fan-blades,
+.splat-toy-fan[data-level="extra"] .splat-toy-fan-blades {
+  animation: splat-toy-loop-spin 1s linear infinite;
+}
+
+.splat-toy-fan[data-level="dim"] .splat-toy-fan-blades {
+  animation-duration: 2.6s;
+}
+
+.splat-toy-fan[data-level="extra"] .splat-toy-fan-blades {
+  animation-duration: 0.45s;
+}
+
+@keyframes splat-toy-loop-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * A coil's wire is copper, and shines while the coil is a magnet. Its paper
+ * clips jump to the tip of the nail, and fall back to their shelf.
+ */
+.splat-toy-coil-turn {
+  fill: none;
+  stroke: var(--splat-toy-copper);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+[data-flow] .splat-toy-coil-turn {
+  stroke: var(--splat-toy-bright);
+}
+
+.splat-toy-clip-shelf {
+  stroke: var(--splat-toy-dim);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.splat-toy-paper-clip {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  transition: transform 0.4s ease-in-out;
+}
+
+.splat-toy-paper-clip path {
+  fill: none;
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Calm, and a device that asks for less motion: the words say what moves. */
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-toy-electrons[data-flow],
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-toy-fan
+  .splat-toy-fan-blades {
+  animation: none;
+}
+
+:is([data-splat-look="calm"], [data-splat-look="contrast"])
+  .splat-toy-paper-clip {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splat-toy-knob {
+    transition: none;
+  }
+
+  .splat-toy-electrons[data-flow],
+  .splat-toy-fan .splat-toy-fan-blades {
+    animation: none;
+  }
+
+  .splat-toy-paper-clip {
+    transition: none;
+  }
+}
+
+.splat-toy-switch-part line {
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.splat-toy-switch-part[data-on] line {
+  stroke: var(--splat-toy-bright);
+}
+
+/* The things to test. A line drawn on one is the dark of the board. */
+.splat-toy-thing-copper {
+  fill: var(--splat-toy-copper);
+}
+
+.splat-toy-thing-silver {
+  fill: var(--splat-toy-quiet);
+}
+
+.splat-toy-thing-lead {
+  fill: var(--splat-toy-lead);
+}
+
+.splat-toy-thing-pink {
+  fill: var(--splat-toy-pink);
+}
+
+.splat-toy-thing-band {
+  fill: var(--splat-toy-blue);
+}
+
+.splat-toy-thing-plastic,
+.splat-toy-thing-shine {
+  fill: var(--splat-paper);
+}
+
+.splat-toy-thing-wood {
+  fill: var(--splat-toy-wood);
+}
+
+.splat-toy-thing-glass {
+  fill: var(--splat-toy-green);
+}
+
+.splat-toy-thing-hole {
+  fill: var(--splat-toy-well);
+}
+
+.splat-toy-thing-line,
+.splat-toy-thing-bent,
+.splat-toy-thing-string {
+  fill: none;
+  stroke: var(--splat-toy-well);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.splat-toy-thing-line {
+  opacity: 0.55;
+}
+
+.splat-toy-thing-bent {
+  stroke: var(--splat-toy-quiet);
+  stroke-width: 3;
+}
+
+.splat-toy-thing-string {
+  stroke: var(--splat-toy-string);
+  stroke-width: 3.5;
+}
+
+/* The parts a gap can take, each a button with its picture. */
+.splat-toy-tray {
+  display: grid;
+  gap: 6px;
+}
+
+.splat-toy-tray-part {
+  border-radius: 12px;
+}
+
+.splat-toy-tray-part svg {
+  flex: none;
+  width: 60px;
+  height: auto;
+}
+
+/* On a phone the tray is two columns, so ten things are five rows. */
+.splat-toy-loop[data-narrow] .splat-toy-tray-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.splat-toy-loop[data-narrow] .splat-toy-tray-part {
+  padding-right: 6px;
+  text-align: left;
+}
+
+.splat-toy-loop[data-narrow] .splat-toy-tray-part svg {
+  width: 46px;
+}
